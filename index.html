@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VELOCITY. - The Human Performance Platform | Train. Track. Transform.</title>
+  <meta name="description" content="VELOCITY is an athletic performance, training, nutrition, and telemetry platform built by discipline.">
+  <link rel="icon" type="image/svg+xml" href="assets/icons/velocity-mark.svg">
+  <link rel="stylesheet" href="css/global.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/home.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <!-- header nav -->
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand-mark" aria-label="VELOCITY Home">
+        VELOCITY<span class="brand-dot">.</span>
+        <span class="brand-sub">Human Performance</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="index.html" class="nav-link active">Home</a>
+        <a href="performance.html" class="nav-link">Performance</a>
+        <a href="training.html" class="nav-link">Training</a>
+        <a href="nutrition.html" class="nav-link">Nutrition</a>
+        <a href="challenges.html" class="nav-link">Challenges</a>
+        <a href="profile.html" class="nav-link">Profile</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="performance.html#performance-lab" class="nav-cta">
+          <i data-lucide="activity" aria-hidden="true"></i>
+          Performance Lab
+        </a>
+        <button id="mobileNavToggle" class="nav-toggle" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobileDrawer">
+          <i data-lucide="menu" aria-hidden="true"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- mobile menu -->
+  <div id="mobileDrawer" class="mobile-drawer" aria-label="Mobile Navigation">
+    <nav class="mobile-nav-list">
+      <a href="index.html" class="mobile-nav-link active"><span>Home</span><span class="idx">01</span></a>
+      <a href="performance.html" class="mobile-nav-link"><span>Performance</span><span class="idx">02</span></a>
+      <a href="training.html" class="mobile-nav-link"><span>Training Lab</span><span class="idx">03</span></a>
+      <a href="nutrition.html" class="mobile-nav-link"><span>Nutrition</span><span class="idx">04</span></a>
+      <a href="challenges.html" class="mobile-nav-link"><span>Challenges</span><span class="idx">05</span></a>
+      <a href="profile.html" class="mobile-nav-link"><span>Profile</span><span class="idx">06</span></a>
+    </nav>
+    <div>
+      <p class="eyebrow">Train. Track. Transform.</p>
+      <p class="text-muted" style="font-size:0.85rem; margin-top:0.5rem;">Performance is personal. Built for athletes who measure every session.</p>
+    </div>
+  </div>
+
+  <main id="main-content">
+    <!-- hero banner -->
+    <section class="hero-campaign" aria-label="Hero Campaign">
+      <div class="hero-media">
+        <img src="assets/images/hero-athlete.jpg" alt="Track and strength athlete crouched in starting blocks under dramatic orange rim light">
+      </div>
+      <div class="hero-scrim" aria-hidden="true"></div>
+      <div class="hero-grid-lines" aria-hidden="true"></div>
+
+      <div class="container hero-content">
+        <div>
+          <div class="hero-kicker">
+            <span class="bar" aria-hidden="true"></span>
+            TRAIN. TRACK. TRANSFORM.
+          </div>
+          <div class="hero-brand-echo">VELOCITY // THE HUMAN PERFORMANCE PLATFORM</div>
+          <h1 class="hero-title">
+            BUILT BY<br>
+            <span class="accent-word">DISCIPLINE.</span>
+          </h1>
+          <p class="hero-subtitle">
+            Your performance is not defined by where you start, but by how far you push yourself.
+          </p>
+          <div class="hero-cta-row">
+            <a href="performance.html" class="btn btn-primary">
+              EXPLORE PERFORMANCE
+              <i data-lucide="arrow-up-right" aria-hidden="true"></i>
+            </a>
+            <a href="training.html" class="btn btn-secondary">
+              START YOUR JOURNEY
+            </a>
+          </div>
+        </div>
+
+        <aside class="hero-telemetry-rail" aria-label="Live Local Telemetry Summary">
+          <div class="telemetry-stat">
+            <span class="telemetry-stat-label">Logged Sessions</span>
+            <div class="telemetry-stat-val"><span id="heroLiveWorkouts" style="color:var(--text-primary); font-size:inherit; margin:0;">7</span><span>LOG</span></div>
+          </div>
+          <div class="telemetry-stat">
+            <span class="telemetry-stat-label">Active Streak</span>
+            <div class="telemetry-stat-val" id="heroLiveStreak">2D</div>
+          </div>
+          <div class="telemetry-stat">
+            <span class="telemetry-stat-label">Performance Index</span>
+            <div class="telemetry-stat-val"><span id="heroLiveScore" style="color:var(--text-primary); font-size:inherit; margin:0;">495</span><span>/1000</span></div>
+          </div>
+        </aside>
+      </div>
+
+      <div class="hero-scroll-cue" aria-hidden="true">
+        <span>Scroll</span>
+        <span class="scroll-line"></span>
+      </div>
+    </section>
+
+    <!-- intro section -->
+    <section class="section-block">
+      <div class="container">
+        <div class="intro-asymmetric">
+          <div class="reveal">
+            <span class="eyebrow">01 / Philosophy</span>
+            <h2 class="section-heading" style="margin-top:0.85rem;">
+              PERFORMANCE<br>IS <span class="text-accent">PERSONAL.</span>
+            </h2>
+          </div>
+
+          <div class="reveal reveal-delay-1">
+            <p class="intro-statement">
+              VELOCITY merges athletic training architecture, precision nutrition planning, and neuro-muscular self-testing into one focused digital workspace.
+            </p>
+            <p class="section-subtitle" style="margin-top:1.1rem;">
+              No cluttered feeds. No guesswork. Every barbell set, macro target, hydration liter, and reaction millisecond is tracked locally in your browser so you can review trends, test readiness, and execute with intent.
+            </p>
+
+            <div class="intro-pillars">
+              <div class="intro-pillar">
+                <div class="intro-pillar-idx">01</div>
+                <h3>Train</h3>
+                <p>Structured movement library across seven muscle and conditioning disciplines.</p>
+              </div>
+              <div class="intro-pillar">
+                <div class="intro-pillar-idx">02</div>
+                <h3>Track</h3>
+                <p>Interactive volume analytics, Epley 1RM projections, and reaction latency testing.</p>
+              </div>
+              <div class="intro-pillar">
+                <div class="intro-pillar-idx">03</div>
+                <h3>Transform</h3>
+                <p>Daily calorie, macro, and challenge cadence built around sustainable discipline.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- featured metrics -->
+    <section class="section-block" style="background-color:var(--bg-secondary);">
+      <div class="container">
+        <div class="section-header-row reveal">
+          <div>
+            <span class="eyebrow">02 / Featured Telemetry</span>
+            <h2 class="section-heading" style="margin-top:0.75rem;">MEASURED OUTPUT</h2>
+          </div>
+          <span class="badge badge-demo">Live Browser Data &amp; Demo Seed</span>
+        </div>
+
+        <div class="metrics-editorial-grid reveal reveal-delay-1">
+          <article class="metric-cell">
+            <div class="metric-cell-top">
+              <span>Total Volume</span>
+              <i data-lucide="dumbbell" aria-hidden="true"></i>
+            </div>
+            <div class="metric-big-num">
+              <span id="featTotalVolume" data-count-to="42820">0</span><span class="metric-unit">KG</span>
+            </div>
+            <p class="metric-caption">Cumulative tonnage across logged strength blocks.</p>
+          </article>
+
+          <article class="metric-cell">
+            <div class="metric-cell-top">
+              <span>Reaction Benchmark</span>
+              <i data-lucide="zap" aria-hidden="true"></i>
+            </div>
+            <div class="metric-big-num">
+              <span id="featBestReaction" data-count-to="232">0</span><span class="metric-unit">MS</span>
+            </div>
+            <p class="metric-caption">Fastest visual stimulus response in Performance Lab.</p>
+          </article>
+
+          <article class="metric-cell">
+            <div class="metric-cell-top">
+              <span>Active Streak</span>
+              <i data-lucide="flame" aria-hidden="true"></i>
+            </div>
+            <div class="metric-big-num">
+              <span id="featActiveStreak" data-count-to="2">0</span><span class="metric-unit">DAYS</span>
+            </div>
+            <p class="metric-caption">Consecutive training days recorded in localStorage.</p>
+          </article>
+
+          <article class="metric-cell">
+            <div class="metric-cell-top">
+              <span>Sessions Logged</span>
+              <i data-lucide="bar-chart-2" aria-hidden="true"></i>
+            </div>
+            <div class="metric-big-num">
+              <span id="featSessionsLogged" data-count-to="7">0</span><span class="metric-unit">SESSIONS</span>
+            </div>
+            <p class="metric-caption">Completed sessions ready to analyze on your dashboard.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- platform cards -->
+    <section class="section-block">
+      <div class="container">
+        <div class="section-header-row reveal">
+          <div>
+            <span class="eyebrow">03 / Architecture</span>
+            <h2 class="section-heading" style="margin-top:0.75rem;">EXPLORE THE PLATFORM</h2>
+          </div>
+          <p class="section-subtitle">
+            Three integrated engines designed to turn daily effort into structured athletic progression.
+          </p>
+        </div>
+
+        <div class="platform-cards">
+          <a href="training.html" class="platform-card reveal">
+            <div class="platform-card-media">
+              <img src="assets/images/platform-training.jpg" alt="Matte black kettlebells and Olympic plates aligned on dark gym floor">
+              <span class="platform-card-index">01 // LAB</span>
+            </div>
+            <div class="platform-card-body">
+              <h3 class="platform-card-title">TRAINING</h3>
+              <p class="platform-card-desc">
+                Browse 21 technical movements across seven muscle groups, assemble custom workout blocks, and track completed sets live.
+              </p>
+              <span class="platform-card-link">
+                Open Training Lab <i data-lucide="arrow-right" aria-hidden="true"></i>
+              </span>
+            </div>
+          </a>
+
+          <a href="nutrition.html" class="platform-card reveal reveal-delay-1">
+            <div class="platform-card-media">
+              <img src="assets/images/platform-nutrition.jpg" alt="Precision whole food meal preparation on dark slate surface">
+              <span class="platform-card-index">02 // FUEL</span>
+            </div>
+            <div class="platform-card-body">
+              <h3 class="platform-card-title">NUTRITION</h3>
+              <p class="platform-card-desc">
+                Estimate daily BMR and energy targets, dial in protein/carb/fat ratios, log daily meals, and track hydration volume.
+              </p>
+              <span class="platform-card-link">
+                Open Nutrition Engine <i data-lucide="arrow-right" aria-hidden="true"></i>
+              </span>
+            </div>
+          </a>
+
+          <a href="performance.html" class="platform-card reveal reveal-delay-2">
+            <div class="platform-card-media">
+              <img src="assets/images/platform-analytics.jpg" alt="Close-up of dark wearable fitness tracker on athlete wrist">
+              <span class="platform-card-index">03 // DATA</span>
+            </div>
+            <div class="platform-card-body">
+              <h3 class="platform-card-title">PERFORMANCE</h3>
+              <p class="platform-card-desc">
+                Visualize weekly tonnage and session cadence with Chart.js, test millisecond reaction speed, and calculate Epley 1RM loads.
+              </p>
+              <span class="platform-card-link">
+                Open Dashboard <i data-lucide="arrow-right" aria-hidden="true"></i>
+              </span>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- stories -->
+    <section class="section-block" style="background-color:var(--bg-secondary);">
+      <div class="container">
+        <div class="section-header-row reveal">
+          <div>
+            <span class="eyebrow">04 / Editorial Field Notes</span>
+            <h2 class="section-heading" style="margin-top:0.75rem;">PERFORMANCE STORIES</h2>
+          </div>
+          <a href="challenges.html" class="btn btn-secondary btn-sm">View Active Challenges</a>
+        </div>
+
+        <div class="stories-grid">
+          <article class="story-card featured reveal">
+            <div class="story-card-media">
+              <img src="assets/images/story-discipline.jpg" alt="Athlete gripping heavy barbell in low-light strength room">
+            </div>
+            <div class="story-card-content">
+              <div class="story-meta">
+                <span>DISCIPLINE // STRENGTH</span>
+                <span>05 MIN READ</span>
+              </div>
+              <h3 class="story-title">Why Sub-Maximal Technical Reps Build Unbreakable Top-End Force</h3>
+              <p class="story-excerpt">
+                Long-term strength progression rarely comes from daily max-out attempts. Tracking total weekly tonnage at RPE 7.5–8.5 compounds cleanly without burning out central recovery.
+              </p>
+            </div>
+          </article>
+
+          <article class="story-card reveal reveal-delay-1">
+            <div class="story-card-media">
+              <img src="assets/images/story-speed.jpg" alt="Sprinter focused on explosive block start in dark track tunnel">
+            </div>
+            <div class="story-card-content">
+              <div class="story-meta">
+                <span>VELOCITY // REFLEX</span>
+                <span>04 MIN READ</span>
+              </div>
+              <h3 class="story-title">Millisecond Readiness: Using Reaction Latency to Read Fatigue</h3>
+              <p class="story-excerpt">
+                Central nervous system readiness shows up in reaction speed before soreness hits. Run a 3-trial baseline in the Performance Lab before heavy sessions.
+              </p>
+            </div>
+          </article>
+
+          <article class="story-card reveal reveal-delay-2">
+            <div class="story-card-media">
+              <img src="assets/images/story-recovery.jpg" alt="Athlete focused during dark gym strength training session">
+            </div>
+            <div class="story-card-content">
+              <div class="story-meta">
+                <span>CONSISTENCY // HABIT</span>
+                <span>03 MIN READ</span>
+              </div>
+              <h3 class="story-title">The 7-Day Adherence Rule: Nutrition and Hydration Win Weeks</h3>
+              <p class="story-excerpt">
+                Training provides the stimulus; consistent protein intake, sleep, and hydration lock in the adaptation. Small daily entries beat occasional perfection.
+              </p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- bottom cta -->
+    <section class="final-cta-section">
+      <div class="container final-cta-box">
+        <div class="reveal">
+          <span class="eyebrow">05 / Commit To The Metric</span>
+          <h2 class="final-cta-title" style="margin-top:0.85rem;">
+            STOP GUESSING.<br>
+            <span class="text-accent">START TRACKING.</span>
+          </h2>
+        </div>
+
+        <div class="final-cta-actions reveal reveal-delay-1">
+          <a href="performance.html" class="btn btn-primary">
+            Launch Performance Dashboard
+            <i data-lucide="arrow-up-right" aria-hidden="true"></i>
+          </a>
+          <a href="profile.html" class="btn btn-secondary">
+            Configure Athlete Profile
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a href="index.html" class="brand-mark">VELOCITY<span class="brand-dot">.</span></a>
+          <div class="footer-tagline">TRAIN. TRACK. TRANSFORM.</div>
+          <p class="footer-desc">
+            The Human Performance Platform - an interactive HTML5, CSS3, and Vanilla ES6+ web engineering project built for Bennett University (2026FSWD100).
+          </p>
+        </div>
+
+        <div>
+          <h3 class="footer-col-title">Platform</h3>
+          <ul class="footer-links">
+            <li><a href="index.html">Homepage</a></li>
+            <li><a href="performance.html">Performance Dashboard</a></li>
+            <li><a href="performance.html#performance-lab">Performance Lab</a></li>
+            <li><a href="training.html">Training Lab</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="footer-col-title">Systems</h3>
+          <ul class="footer-links">
+            <li><a href="nutrition.html">Nutrition Engine</a></li>
+            <li><a href="challenges.html">Performance Challenges</a></li>
+            <li><a href="profile.html">Personal Profile</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="footer-col-title">Architecture Note</h3>
+          <p class="footer-disclaimer">
+            All metrics, nutrition targets, and scores are stored locally via browser <code>localStorage</code> for academic demonstration. Estimates are not medical advice.
+          </p>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>&copy; 2026 VELOCITY. Performance Systems - Bennett University Web Development Mini-Project.</span>
+        <span>Built with Semantic HTML5, CSS3 &amp; Vanilla JavaScript</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/lucide.min.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

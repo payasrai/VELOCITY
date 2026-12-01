@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Performance Dashboard &amp; Lab - VELOCITY.</title>
+  <meta name="description" content="Track workouts, training volume, Chart.js progress analytics, reaction latency, Epley 1RM, and your Personal Performance Score.">
+  <link rel="icon" type="image/svg+xml" href="assets/icons/velocity-mark.svg">
+  <link rel="stylesheet" href="css/global.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand-mark" aria-label="VELOCITY Home">
+        VELOCITY<span class="brand-dot">.</span>
+        <span class="brand-sub">Human Performance</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="performance.html" class="nav-link active">Performance</a>
+        <a href="training.html" class="nav-link">Training</a>
+        <a href="nutrition.html" class="nav-link">Nutrition</a>
+        <a href="challenges.html" class="nav-link">Challenges</a>
+        <a href="profile.html" class="nav-link">Profile</a>
+      </nav>
+      <div class="nav-actions">
+        <a href="#performance-lab" class="nav-cta">
+          <i data-lucide="zap" aria-hidden="true"></i>
+          Jump to Lab
+        </a>
+        <button id="mobileNavToggle" class="nav-toggle" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobileDrawer">
+          <i data-lucide="menu" aria-hidden="true"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div id="mobileDrawer" class="mobile-drawer" aria-label="Mobile Navigation">
+    <nav class="mobile-nav-list">
+      <a href="index.html" class="mobile-nav-link"><span>Home</span><span class="idx">01</span></a>
+      <a href="performance.html" class="mobile-nav-link active"><span>Performance</span><span class="idx">02</span></a>
+      <a href="training.html" class="mobile-nav-link"><span>Training Lab</span><span class="idx">03</span></a>
+      <a href="nutrition.html" class="mobile-nav-link"><span>Nutrition</span><span class="idx">04</span></a>
+      <a href="challenges.html" class="mobile-nav-link"><span>Challenges</span><span class="idx">05</span></a>
+      <a href="profile.html" class="mobile-nav-link"><span>Profile</span><span class="idx">06</span></a>
+    </nav>
+  </div>
+
+  <main id="main-content" class="page-shell">
+    <section class="page-hero-band">
+      <div class="container page-hero-grid">
+        <div>
+          <span class="eyebrow">02 / Performance Telemetry</span>
+          <h1 class="page-hero-title">PERFORMANCE <span class="text-accent">COMMAND</span></h1>
+        </div>
+        <div class="page-hero-meta">
+          <span class="badge badge-accent">localStorage Synced</span>
+          <p class="text-muted" style="font-size:0.85rem; max-width:40ch;">
+            Add sessions, inspect weekly and monthly Chart.js trends, and benchmark neuro-muscular readiness in the Performance Lab.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="container" style="padding-block:2.25rem 4.5rem;">
+      <!-- demo data notice -->
+      <div class="demo-banner" id="demoBanner">
+        <div class="demo-banner-text">
+          <i data-lucide="info" aria-hidden="true"></i>
+          <span id="demoBannerMessage">
+            <strong>Demonstration Mode Active:</strong> Sample workouts marked <em>DEMO</em> are loaded in <code>localStorage</code>. Add your own sessions or clear all to inspect empty states.
+          </span>
+        </div>
+        <div style="display:flex; gap:0.6rem; flex-wrap:wrap;">
+          <button type="button" id="clearWorkoutsBtn" class="btn btn-danger btn-sm">Clear All Workouts</button>
+          <button type="button" id="resetDemoBtn" class="btn btn-ghost btn-sm">Reset Demo Data</button>
+        </div>
+      </div>
+
+      <!-- summary kpis -->
+      <div class="kpi-strip" aria-label="Performance Key Indicators">
+        <div class="kpi-box">
+          <div class="kpi-label"><span>Total Workouts</span><i data-lucide="activity" aria-hidden="true"></i></div>
+          <div class="kpi-value" id="kpiTotalWorkouts">0</div>
+          <div class="kpi-sub">All-time logged</div>
+        </div>
+        <div class="kpi-box">
+          <div class="kpi-label"><span>Weekly Frequency</span><i data-lucide="calendar" aria-hidden="true"></i></div>
+          <div class="kpi-value" id="kpiWeeklyFreq">0</div>
+          <div class="kpi-sub">Last 7 days</div>
+        </div>
+        <div class="kpi-box">
+          <div class="kpi-label"><span>Total Volume</span><i data-lucide="dumbbell" aria-hidden="true"></i></div>
+          <div class="kpi-value" id="kpiTotalVolume">0</div>
+          <div class="kpi-sub">Kilograms moved</div>
+        </div>
+        <div class="kpi-box">
+          <div class="kpi-label"><span>Est. Calories</span><i data-lucide="flame" aria-hidden="true"></i></div>
+          <div class="kpi-value" id="kpiTotalCalories">0</div>
+          <div class="kpi-sub">Estimated kcal burned</div>
+        </div>
+        <div class="kpi-box">
+          <div class="kpi-label"><span>Active Streak</span><i data-lucide="trending-up" aria-hidden="true"></i></div>
+          <div class="kpi-value" id="kpiStreak">0d</div>
+          <div class="kpi-sub">Consecutive days</div>
+        </div>
+        <div class="kpi-box">
+          <div class="kpi-label"><span>VELOCITY Score</span><i data-lucide="award" aria-hidden="true"></i></div>
+          <div class="kpi-value text-accent" id="kpiPerfScore">0</div>
+          <div class="kpi-sub">Out of 1,000 pts</div>
+        </div>
+      </div>
+
+      <!-- charts, workout form and personal records -->
+      <div class="dashboard-main-grid">
+        <div class="charts-stack">
+          <article class="surface-panel">
+            <div class="panel-header">
+              <div>
+                <h2 class="panel-title">Weekly Performance Output</h2>
+                <p class="text-muted" style="font-size:0.8rem;">Training volume (kg) &amp; calories burned across the last 7 days</p>
+              </div>
+              <span class="badge">Chart.js // 7-Day</span>
+            </div>
+            <div class="chart-canvas-wrap">
+              <canvas id="weeklyChart" aria-label="Weekly performance bar chart"></canvas>
+            </div>
+          </article>
+
+          <article class="surface-panel">
+            <div class="panel-header">
+              <div>
+                <h2 class="panel-title">Monthly Progress Trajectory</h2>
+                <p class="text-muted" style="font-size:0.8rem;">4-week rolling tonnage &amp; workout frequency trend</p>
+              </div>
+              <span class="badge">Chart.js // 4-Week</span>
+            </div>
+            <div class="chart-canvas-wrap">
+              <canvas id="monthlyChart" aria-label="Monthly progress line chart"></canvas>
+            </div>
+          </article>
+        </div>
+
+        <div style="display:flex; flex-direction:column; gap:1.5rem;">
+          <!-- log workout form -->
+          <article class="surface-panel">
+            <div class="panel-header">
+              <h2 class="panel-title">Log Completed Workout</h2>
+              <span class="badge badge-accent">Live Sync</span>
+            </div>
+            <form id="workoutForm" novalidate>
+              <div class="form-grid">
+                <div class="form-field full">
+                  <label class="form-label" for="wTitle">Session Title</label>
+                  <input class="form-control" id="wTitle" name="title" type="text" placeholder="e.g., Heavy Squat &amp; Posterior Chain" required>
+                </div>
+
+                <div class="form-field">
+                  <label class="form-label" for="wCategory">Category</label>
+                  <select class="form-control" id="wCategory" name="category">
+                    <option value="Legs">Legs</option>
+                    <option value="Chest">Chest</option>
+                    <option value="Back">Back</option>
+                    <option value="Shoulders">Shoulders</option>
+                    <option value="Arms">Arms</option>
+                    <option value="Core">Core</option>
+                    <option value="Cardio">Cardio</option>
+                  </select>
+                </div>
+
+                <div class="form-field">
+                  <label class="form-label" for="wDate">Date</label>
+                  <input class="form-control" id="wDate" name="date" type="date" required>
+                </div>
+
+                <div class="form-field">
+                  <label class="form-label" for="wSets">Total Sets</label>
+                  <input class="form-control" id="wSets" name="sets" type="number" min="1" max="100" value="12" required>
+                </div>
+
+                <div class="form-field">
+                  <label class="form-label" for="wReps">Total Reps</label>
+                  <input class="form-control" id="wReps" name="reps" type="number" min="1" max="1000" value="60" required>
+                </div>
+
+                <div class="form-field">
+                  <label class="form-label" for="wWeight">Avg / Top Load (kg)</label>
+                  <input class="form-control" id="wWeight" name="weight" type="number" min="0" max="500" step="0.5" value="80" required>
+                </div>
+
+                <div class="form-field">
+                  <label class="form-label" for="wDuration">Duration (min)</label>
+                  <input class="form-control" id="wDuration" name="duration" type="number" min="5" max="300" value="50" required>
+                </div>
+
+                <div class="form-field full">
+                  <label class="form-label" for="wCalories">Est. Calories Burned (kcal)</label>
+                  <input class="form-control" id="wCalories" name="calories" type="number" min="20" max="3000" value="420" required>
+                </div>
+
+                <div class="form-field full">
+                  <label class="form-label" for="wNotes">Session Notes</label>
+                  <input class="form-control" id="wNotes" name="notes" type="text" placeholder="Bar speed, RPE, splits, or recovery feedback">
+                </div>
+              </div>
+              <p id="workoutFormError" class="form-error" style="margin-top:0.65rem;"></p>
+              <button type="submit" class="btn btn-primary" style="width:100%; margin-top:0.5rem;">
+                <i data-lucide="plus" aria-hidden="true"></i>
+                Save Workout Session
+              </button>
+            </form>
+          </article>
+
+          <!-- personal records -->
+          <article class="surface-panel">
+            <div class="panel-header">
+              <h2 class="panel-title">Personal Records</h2>
+              <i data-lucide="trophy" style="color:var(--accent-primary);" aria-hidden="true"></i>
+            </div>
+            <div class="pr-grid">
+              <div class="pr-card">
+                <div class="pr-card-label">Heaviest Load</div>
+                <div class="pr-card-value" id="prHeaviestLoad">0 kg</div>
+                <div class="pr-card-meta" id="prHeaviestMeta">No data yet</div>
+              </div>
+              <div class="pr-card">
+                <div class="pr-card-label">Peak Session Volume</div>
+                <div class="pr-card-value" id="prPeakVolume">0 kg</div>
+                <div class="pr-card-meta" id="prPeakVolumeMeta">No data yet</div>
+              </div>
+              <div class="pr-card">
+                <div class="pr-card-label">Longest Session</div>
+                <div class="pr-card-value" id="prLongestDuration">0 min</div>
+                <div class="pr-card-meta" id="prLongestMeta">No data yet</div>
+              </div>
+              <div class="pr-card">
+                <div class="pr-card-label">Fastest Reaction</div>
+                <div class="pr-card-value" id="prBestReaction">-- ms</div>
+                <div class="pr-card-meta">Performance Lab</div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <!-- workout history table -->
+      <article class="surface-panel">
+        <div class="panel-header">
+          <div>
+            <h2 class="panel-title">Recent Workout History</h2>
+            <p class="text-muted" style="font-size:0.8rem;">Delete any individual entry or inspect demonstration badges</p>
+          </div>
+          <span class="badge" id="historyCountBadge">0 Entries</span>
+        </div>
+
+        <div id="workoutHistoryContainer"></div>
+      </article>
+
+      <!-- performance lab -->
+      <section id="performance-lab" class="lab-section" aria-label="Performance Lab">
+        <div class="section-header-row">
+          <div>
+            <span class="eyebrow">Signature Feature // Performance Lab</span>
+            <h2 class="section-heading" style="margin-top:0.7rem;">NEURO &amp; STRENGTH <span class="text-accent">DIAGNOSTICS</span></h2>
+          </div>
+          <p class="section-subtitle">
+            Measure visual reaction latency with sub-millisecond timing, project 1RM barbell ceilings via the Epley equation, and inspect your transparent Performance Score.
+          </p>
+        </div>
+
+        <!-- reaction test and performance score -->
+        <div class="lab-grid">
+          <article class="surface-panel">
+            <div class="panel-header">
+              <div>
+                <h2 class="panel-title">A. Reaction Time Test</h2>
+                <p class="text-muted" style="font-size:0.8rem;">Uses <code>performance.now()</code> high-resolution timer. Click or press Space when the arena turns orange.</p>
+              </div>
+              <button type="button" id="resetReactionBtn" class="btn btn-ghost btn-sm">Clear Trials</button>
+            </div>
+
+            <div id="reactionArena" class="reaction-arena" tabindex="0" role="button" aria-label="Reaction Time Test Arena">
+              <div id="reactionHeadline" class="reaction-headline">READY TO TEST</div>
+              <p id="reactionSub" class="reaction-sub">Click Start Test or click inside the arena to begin.</p>
+            </div>
+
+            <div style="display:flex; gap:0.75rem; margin-top:1rem; flex-wrap:wrap;">
+              <button type="button" id="startReactionBtn" class="btn btn-primary">
+                <i data-lucide="play" aria-hidden="true"></i>
+                Start Reaction Trial
+              </button>
+              <span class="badge">Keyboard: Spacebar / Enter Supported</span>
+            </div>
+
+            <div class="reaction-stats-row">
+              <div class="reaction-stat-pill">
+                <span>Last Attempt</span>
+                <strong id="rxLast">-- ms</strong>
+              </div>
+              <div class="reaction-stat-pill">
+                <span>Personal Best</span>
+                <strong id="rxBest" class="text-accent">-- ms</strong>
+              </div>
+              <div class="reaction-stat-pill">
+                <span>Average (<span id="rxCount" style="display:inline; font-size:inherit;">0</span>)</span>
+                <strong id="rxAvg">-- ms</strong>
+              </div>
+            </div>
+          </article>
+
+          <article class="surface-panel score-ring-card">
+            <div>
+              <div class="panel-header">
+                <h2 class="panel-title">D. Personal Performance Score</h2>
+                <span class="badge badge-accent">Transparent Formula</span>
+              </div>
+
+              <div class="score-total-display">
+                <span class="big" id="labScoreTotal">0</span>
+                <span class="denom">/ 1,000 POINTS</span>
+              </div>
+              <div class="progress-track" style="margin-top:0.85rem;">
+                <div class="progress-fill" id="labScoreBar"></div>
+              </div>
+
+              <div class="score-breakdown-list" style="margin-top:1.35rem;">
+                <div class="score-row">
+                  <span>Logged Workouts (45 pts each, cap 450)</span>
+                  <strong id="scActivity">0 pts</strong>
+                </div>
+                <div class="score-row">
+                  <span>Active Day Streak (35 pts/day, cap 210)</span>
+                  <strong id="scStreak">0 pts</strong>
+                </div>
+                <div class="score-row">
+                  <span>Completed Challenges (40 pts each, cap 240)</span>
+                  <strong id="scChallenges">0 pts</strong>
+                </div>
+                <div class="score-row">
+                  <span>Daily Nutrition Log Active</span>
+                  <strong id="scNutrition">0 pts</strong>
+                </div>
+                <div class="score-row">
+                  <span>Reaction Readiness (&lt; 250ms = 50 pts)</span>
+                  <strong id="scReaction">0 pts</strong>
+                </div>
+              </div>
+            </div>
+
+            <div class="estimate-note">
+              Note: This score only summarizes your logged activity and challenges above - it is not a medical or lab fitness test.
+            </div>
+          </article>
+        </div>
+
+        <!-- 1rm and volume calculators -->
+        <div class="lab-calc-grid">
+          <article class="surface-panel">
+            <div class="panel-header">
+              <div>
+                <h2 class="panel-title">B. One-Rep Max Calculator</h2>
+                <p class="text-muted" style="font-size:0.8rem;">Epley Formula: <code>1RM = Weight × (1 + Reps / 30)</code></p>
+              </div>
+              <span class="badge">Epley</span>
+            </div>
+
+            <form id="oneRmForm" class="form-grid" novalidate>
+              <div class="form-field">
+                <label class="form-label" for="rmWeight">Weight Lifted (kg)</label>
+                <input class="form-control" id="rmWeight" type="number" min="1" max="600" step="0.5" value="100" required>
+              </div>
+              <div class="form-field">
+                <label class="form-label" for="rmReps">Repetitions Performed (1–20)</label>
+                <input class="form-control" id="rmReps" type="number" min="1" max="20" value="5" required>
+              </div>
+              <div class="form-field full">
+                <button type="submit" class="btn btn-primary" style="width:100%;">Calculate Estimated 1RM</button>
+              </div>
+            </form>
+
+            <div class="calc-result-box">
+              <div>
+                <div class="form-label">Estimated 1RM</div>
+                <div class="text-muted" style="font-size:0.78rem;">90%: <strong id="rm90">105 kg</strong> &bull; 80%: <strong id="rm80">93 kg</strong> &bull; 70%: <strong id="rm70">82 kg</strong></div>
+              </div>
+              <div class="calc-result-value" id="rmOutput">116.7 kg</div>
+            </div>
+          </article>
+
+          <article class="surface-panel">
+            <div class="panel-header">
+              <div>
+                <h2 class="panel-title">C. Workout Volume Calculator</h2>
+                <p class="text-muted" style="font-size:0.8rem;">Formula: <code>Volume = Sets × Repetitions × Weight</code></p>
+              </div>
+              <span class="badge">Tonnage</span>
+            </div>
+
+            <form id="volumeForm" class="form-grid" novalidate>
+              <div class="form-field">
+                <label class="form-label" for="volSets">Sets</label>
+                <input class="form-control" id="volSets" type="number" min="1" max="100" value="4" required>
+              </div>
+              <div class="form-field">
+                <label class="form-label" for="volReps">Reps per Set</label>
+                <input class="form-control" id="volReps" type="number" min="1" max="100" value="8" required>
+              </div>
+              <div class="form-field full">
+                <label class="form-label" for="volWeight">Weight per Rep (kg)</label>
+                <input class="form-control" id="volWeight" type="number" min="0" max="600" step="0.5" value="85" required>
+              </div>
+              <div class="form-field full">
+                <button type="submit" class="btn btn-secondary" style="width:100%;">Compute Session Volume</button>
+              </div>
+            </form>
+
+            <div class="calc-result-box">
+              <div>
+                <div class="form-label">Total Tonnage</div>
+                <div class="text-muted" style="font-size:0.78rem;" id="volBreakdown">4 sets × 8 reps × 85 kg</div>
+              </div>
+              <div class="calc-result-value" id="volOutput">2,720 kg</div>
+            </div>
+          </article>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a href="index.html" class="brand-mark">VELOCITY<span class="brand-dot">.</span></a>
+          <div class="footer-tagline">TRAIN. TRACK. TRANSFORM.</div>
+          <p class="footer-desc">The Human Performance Platform - Bennett University Web Development Mini-Project (2026FSWD100).</p>
+        </div>
+        <div>
+          <h3 class="footer-col-title">Platform</h3>
+          <ul class="footer-links">
+            <li><a href="index.html">Homepage</a></li>
+            <li><a href="performance.html">Performance Dashboard</a></li>
+            <li><a href="training.html">Training Lab</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="footer-col-title">Systems</h3>
+          <ul class="footer-links">
+            <li><a href="nutrition.html">Nutrition Engine</a></li>
+            <li><a href="challenges.html">Performance Challenges</a></li>
+            <li><a href="profile.html">Personal Profile</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="footer-col-title">Persistence</h3>
+          <p class="footer-disclaimer">Workout logs and lab trials persist locally in your browser via <code>localStorage</code>.</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 VELOCITY. Performance Systems.</span>
+        <span>Built with Semantic HTML5, CSS3 &amp; Vanilla JavaScript</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/lucide.min.js"></script>
+  <script src="js/chart.umd.min.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/performance.js"></script>
+</body>
+</html>

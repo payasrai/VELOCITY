@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Performance Challenges - VELOCITY.</title>
+  <meta name="description" content="Complete athletic challenges, unlock performance badges, and compare your live local score against demonstration leaderboard benchmarks.">
+  <link rel="icon" type="image/svg+xml" href="assets/icons/velocity-mark.svg">
+  <link rel="stylesheet" href="css/global.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/training.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand-mark" aria-label="VELOCITY Home">
+        VELOCITY<span class="brand-dot">.</span>
+        <span class="brand-sub">Human Performance</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="performance.html" class="nav-link">Performance</a>
+        <a href="training.html" class="nav-link">Training</a>
+        <a href="nutrition.html" class="nav-link">Nutrition</a>
+        <a href="challenges.html" class="nav-link active">Challenges</a>
+        <a href="profile.html" class="nav-link">Profile</a>
+      </nav>
+      <div class="nav-actions">
+        <a href="performance.html#performance-lab" class="nav-cta">
+          <i data-lucide="zap" aria-hidden="true"></i>
+          Performance Lab
+        </a>
+        <button id="mobileNavToggle" class="nav-toggle" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobileDrawer">
+          <i data-lucide="menu" aria-hidden="true"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div id="mobileDrawer" class="mobile-drawer" aria-label="Mobile Navigation">
+    <nav class="mobile-nav-list">
+      <a href="index.html" class="mobile-nav-link"><span>Home</span><span class="idx">01</span></a>
+      <a href="performance.html" class="mobile-nav-link"><span>Performance</span><span class="idx">02</span></a>
+      <a href="training.html" class="mobile-nav-link"><span>Training Lab</span><span class="idx">03</span></a>
+      <a href="nutrition.html" class="mobile-nav-link"><span>Nutrition</span><span class="idx">04</span></a>
+      <a href="challenges.html" class="mobile-nav-link active"><span>Challenges</span><span class="idx">05</span></a>
+      <a href="profile.html" class="mobile-nav-link"><span>Profile</span><span class="idx">06</span></a>
+    </nav>
+  </div>
+
+  <main id="main-content" class="page-shell">
+    <section class="page-hero-band">
+      <div class="container page-hero-grid">
+        <div>
+          <span class="eyebrow">05 / Competitive Cadence</span>
+          <h1 class="page-hero-title">PERFORMANCE <span class="text-accent">CHALLENGES</span></h1>
+        </div>
+        <div class="page-hero-meta">
+          <span class="badge badge-accent" id="challengesSummaryBadge">0 / 6 Completed</span>
+          <p class="text-muted" style="font-size:0.85rem; max-width:42ch;">
+            Advance challenge targets, claim achievement badges, and benchmark your live Performance Score against demonstration athletes.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="container" style="padding-block:2.25rem 4.5rem;">
+      <!-- challenge cards -->
+      <div class="section-header-row" style="margin-bottom:1.25rem;">
+        <div>
+          <span class="eyebrow">Active Blocks</span>
+          <h2 class="panel-title" style="font-size:1.45rem; margin-top:0.35rem;">Weekly &amp; Skill Challenges</h2>
+        </div>
+        <button type="button" id="resetChallengesBtn" class="btn btn-ghost btn-sm">Reset Challenge Progress</button>
+      </div>
+
+      <div id="challengesGrid" class="challenges-grid"></div>
+
+      <!-- achievement badges -->
+      <section style="margin-bottom:2.75rem;">
+        <div class="section-header-row" style="margin-bottom:1.25rem;">
+          <div>
+            <span class="eyebrow">Milestones</span>
+            <h2 class="panel-title" style="font-size:1.45rem; margin-top:0.35rem;">Achievement Badges</h2>
+          </div>
+          <span class="badge" id="unlockedBadgesCount">0 Unlocked</span>
+        </div>
+        <div id="badgesRack" class="badges-rack"></div>
+      </section>
+
+      <!-- leaderboard -->
+      <article class="surface-panel">
+        <div class="panel-header">
+          <div>
+            <h2 class="panel-title">Platform Leaderboard (Demonstration Benchmark)</h2>
+            <p class="text-muted" style="font-size:0.8rem;">
+              Your row is computed live from your <code>localStorage</code> Performance Score. Other entries labeled <em>(Demo)</em> are static local demonstration benchmarks - not live online users.
+            </p>
+          </div>
+          <span class="badge badge-demo">Local Demo Data</span>
+        </div>
+
+        <div class="data-table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Rank</th>
+                <th>Athlete</th>
+                <th>Primary Discipline</th>
+                <th>Sessions</th>
+                <th>Streak</th>
+                <th>Performance Score</th>
+                <th>Data Source</th>
+              </tr>
+            </thead>
+            <tbody id="leaderboardBody"></tbody>
+          </table>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a href="index.html" class="brand-mark">VELOCITY<span class="brand-dot">.</span></a>
+          <div class="footer-tagline">TRAIN. TRACK. TRANSFORM.</div>
+          <p class="footer-desc">The Human Performance Platform - Bennett University Web Development Mini-Project (2026FSWD100).</p>
+        </div>
+        <div>
+          <h3 class="footer-col-title">Platform</h3>
+          <ul class="footer-links">
+            <li><a href="index.html">Homepage</a></li>
+            <li><a href="performance.html">Performance Dashboard</a></li>
+            <li><a href="training.html">Training Lab</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="footer-col-title">Systems</h3>
+          <ul class="footer-links">
+            <li><a href="nutrition.html">Nutrition Engine</a></li>
+            <li><a href="challenges.html">Performance Challenges</a></li>
+            <li><a href="profile.html">Personal Profile</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="footer-col-title">Transparency</h3>
+          <p class="footer-disclaimer">Leaderboard competitors are local demonstration records clearly separated from your local profile.</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 VELOCITY. Performance Systems.</span>
+        <span>Built with Semantic HTML5, CSS3 &amp; Vanilla JavaScript</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/lucide.min.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/challenges.js"></script>
+</body>
+</html>

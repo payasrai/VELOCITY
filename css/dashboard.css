@@ -1,0 +1,271 @@
+/* Performance dashboard KPIs, Chart.js wraps & Performance Lab */
+
+.kpi-strip {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  border: 1px solid var(--border-color);
+  background-color: var(--bg-secondary);
+  margin-bottom: 2rem;
+}
+
+.kpi-box {
+  padding: 1.35rem 1.25rem;
+  border-right: 1px solid var(--border-color);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.6rem;
+}
+
+.kpi-box:last-child {
+  border-right: none;
+}
+
+.kpi-label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-family: var(--font-heading);
+  font-size: 0.68rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+}
+
+.kpi-label svg {
+  width: 15px;
+  height: 15px;
+  color: var(--accent-primary);
+}
+
+.kpi-value {
+  font-family: var(--font-display);
+  font-size: 2.5rem;
+  line-height: 0.95;
+  color: var(--text-primary);
+}
+
+.kpi-sub {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+/* Dashboard Main Two-Column Grid */
+.dashboard-main-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+}
+
+.dashboard-main-grid > *,
+.charts-stack {
+  min-width: 0;
+}
+
+.charts-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.chart-canvas-wrap {
+  position: relative;
+  height: 270px;
+  width: 100%;
+  min-width: 0;
+  overflow: hidden;
+}
+
+/* Personal Records Grid */
+.pr-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.85rem;
+}
+
+.pr-card {
+  padding: 1rem;
+  background-color: var(--bg-primary);
+  border: 1px solid var(--border-color);
+  border-left: 2px solid var(--accent-primary);
+}
+
+.pr-card-label {
+  font-family: var(--font-heading);
+  font-size: 0.68rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+}
+
+.pr-card-value {
+  font-family: var(--font-display);
+  font-size: 2rem;
+  line-height: 1.05;
+  margin-top: 0.25rem;
+}
+
+.pr-card-meta {
+  font-size: 0.74rem;
+  color: var(--text-muted);
+}
+
+/* SIGNATURE FEATURE: PERFORMANCE LAB */
+.lab-section {
+  margin-top: 3rem;
+  padding-top: 3rem;
+  border-top: 2px solid var(--accent-primary);
+}
+
+.lab-grid {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 1.5rem;
+  margin-bottom: 1.5rem;
+}
+
+/* Reaction Time Arena */
+.reaction-arena {
+  position: relative;
+  min-height: 260px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 2rem;
+  border: 1px solid var(--border-strong);
+  background-color: var(--bg-primary);
+  cursor: pointer;
+  user-select: none;
+  transition: background-color 120ms ease, border-color 120ms ease;
+}
+
+.reaction-arena.state-waiting {
+  background-color: #1A110B;
+  border-color: var(--accent-primary);
+}
+
+.reaction-arena.state-go {
+  background-color: var(--accent-primary);
+  border-color: var(--accent-primary);
+  color: #080808;
+}
+
+.reaction-arena.state-go .reaction-sub {
+  color: #191919;
+}
+
+.reaction-arena.state-early {
+  background-color: #2A0E0E;
+  border-color: var(--status-danger);
+}
+
+.reaction-headline {
+  font-family: var(--font-display);
+  font-size: clamp(2.4rem, 4vw, 3.5rem);
+  line-height: 0.95;
+  letter-spacing: 0.03em;
+}
+
+.reaction-sub {
+  margin-top: 0.6rem;
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+}
+
+.reaction-stats-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.85rem;
+  margin-top: 1.15rem;
+}
+
+.reaction-stat-pill {
+  padding: 0.85rem;
+  background-color: var(--bg-primary);
+  border: 1px solid var(--border-color);
+}
+
+.reaction-stat-pill span {
+  display: block;
+  font-family: var(--font-heading);
+  font-size: 0.65rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+}
+
+.reaction-stat-pill strong {
+  font-family: var(--font-display);
+  font-size: 1.8rem;
+  color: var(--text-primary);
+}
+
+/* Calculators & Score */
+.lab-calc-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.5rem;
+}
+
+.calc-result-box {
+  margin-top: 1.25rem;
+  padding: 1.15rem;
+  background-color: var(--bg-primary);
+  border: 1px solid var(--border-color);
+  border-left: 3px solid var(--accent-primary);
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.calc-result-value {
+  font-family: var(--font-display);
+  font-size: 2.5rem;
+  line-height: 1;
+  color: var(--accent-primary);
+}
+
+.score-ring-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1.25rem;
+}
+
+.score-total-display {
+  display: flex;
+  align-items: baseline;
+  gap: 0.65rem;
+}
+
+.score-total-display .big {
+  font-family: var(--font-display);
+  font-size: 4.5rem;
+  line-height: 0.88;
+  color: var(--accent-primary);
+}
+
+.score-total-display .denom {
+  font-family: var(--font-heading);
+  font-size: 1rem;
+  color: var(--text-secondary);
+}
+
+.score-breakdown-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.score-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.84rem;
+  padding-bottom: 0.45rem;
+  border-bottom: 1px solid var(--border-color);
+}

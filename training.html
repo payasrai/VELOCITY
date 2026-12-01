@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Training Lab - VELOCITY.</title>
+  <meta name="description" content="Explore 21 exercises across 7 muscle groups, inspect technique cues, and build custom workout plans saved in localStorage.">
+  <link rel="icon" type="image/svg+xml" href="assets/icons/velocity-mark.svg">
+  <link rel="stylesheet" href="css/global.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/training.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand-mark" aria-label="VELOCITY Home">
+        VELOCITY<span class="brand-dot">.</span>
+        <span class="brand-sub">Human Performance</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="performance.html" class="nav-link">Performance</a>
+        <a href="training.html" class="nav-link active">Training</a>
+        <a href="nutrition.html" class="nav-link">Nutrition</a>
+        <a href="challenges.html" class="nav-link">Challenges</a>
+        <a href="profile.html" class="nav-link">Profile</a>
+      </nav>
+      <div class="nav-actions">
+        <a href="#savedPlansSection" class="nav-cta">
+          <i data-lucide="layers" aria-hidden="true"></i>
+          Saved Plans
+        </a>
+        <button id="mobileNavToggle" class="nav-toggle" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobileDrawer">
+          <i data-lucide="menu" aria-hidden="true"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div id="mobileDrawer" class="mobile-drawer" aria-label="Mobile Navigation">
+    <nav class="mobile-nav-list">
+      <a href="index.html" class="mobile-nav-link"><span>Home</span><span class="idx">01</span></a>
+      <a href="performance.html" class="mobile-nav-link"><span>Performance</span><span class="idx">02</span></a>
+      <a href="training.html" class="mobile-nav-link active"><span>Training Lab</span><span class="idx">03</span></a>
+      <a href="nutrition.html" class="mobile-nav-link"><span>Nutrition</span><span class="idx">04</span></a>
+      <a href="challenges.html" class="mobile-nav-link"><span>Challenges</span><span class="idx">05</span></a>
+      <a href="profile.html" class="mobile-nav-link"><span>Profile</span><span class="idx">06</span></a>
+    </nav>
+  </div>
+
+  <main id="main-content" class="page-shell">
+    <section class="page-hero-band">
+      <div class="container page-hero-grid">
+        <div>
+          <span class="eyebrow">03 / Movement Architecture</span>
+          <h1 class="page-hero-title">TRAINING <span class="text-accent">LAB</span></h1>
+        </div>
+        <div class="page-hero-meta">
+          <span class="badge badge-accent">21 Movements // 7 Categories</span>
+          <p class="text-muted" style="font-size:0.85rem; max-width:42ch;">
+            Filter by muscle group or difficulty, study execution mechanics, assemble custom plans, and track sets completed.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="container" style="padding-block:2.25rem 4.5rem;">
+      <!-- search and filters -->
+      <div class="training-toolbar">
+        <div class="toolbar-top-row">
+          <div class="form-field">
+            <label class="form-label" for="exerciseSearch">Search Exercises or Equipment</label>
+            <input class="form-control" id="exerciseSearch" type="search" placeholder="Search squat, barbell, pull-up, sprint...">
+          </div>
+          <div class="form-field" style="min-width:210px;">
+            <label class="form-label" for="difficultyFilter">Difficulty Level</label>
+            <select class="form-control" id="difficultyFilter">
+              <option value="All">All Difficulties</option>
+              <option value="Beginner">Beginner</option>
+              <option value="Intermediate">Intermediate</option>
+              <option value="Advanced">Advanced</option>
+            </select>
+          </div>
+        </div>
+
+        <div>
+          <span class="form-label" style="display:block; margin-bottom:0.55rem;">Muscle Group Filter</span>
+          <div class="filter-pills" id="muscleFilterPills" role="group" aria-label="Filter exercises by muscle group">
+            <button type="button" class="filter-pill active" data-muscle="All">All</button>
+            <button type="button" class="filter-pill" data-muscle="Chest">Chest</button>
+            <button type="button" class="filter-pill" data-muscle="Back">Back</button>
+            <button type="button" class="filter-pill" data-muscle="Shoulders">Shoulders</button>
+            <button type="button" class="filter-pill" data-muscle="Arms">Arms</button>
+            <button type="button" class="filter-pill" data-muscle="Legs">Legs</button>
+            <button type="button" class="filter-pill" data-muscle="Core">Core</button>
+            <button type="button" class="filter-pill" data-muscle="Cardio">Cardio</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- exercise library and plan builder -->
+      <div class="training-layout">
+        <div>
+          <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:1.1rem;">
+            <h2 class="panel-title">Exercise Library</h2>
+            <span class="badge" id="exerciseCountBadge">21 Exercises</span>
+          </div>
+          <div id="exerciseGrid" class="exercise-grid"></div>
+        </div>
+
+        <aside class="surface-panel builder-panel" aria-label="Custom Workout Plan Builder">
+          <div class="panel-header">
+            <div>
+              <h2 class="panel-title">Custom Plan Builder</h2>
+              <p class="text-muted" style="font-size:0.78rem;">Add movements from the library to construct a saved training block</p>
+            </div>
+            <span class="badge badge-accent" id="builderDraftCount">0 Items</span>
+          </div>
+
+          <form id="planBuilderForm" novalidate>
+            <div class="form-field" style="margin-bottom:0.9rem;">
+              <label class="form-label" for="planNameInput">Workout Plan Name</label>
+              <input class="form-control" id="planNameInput" type="text" placeholder="e.g., Push Hypertrophy A" required>
+            </div>
+            <div class="form-field" style="margin-bottom:1.1rem;">
+              <label class="form-label" for="planFocusInput">Training Focus</label>
+              <input class="form-control" id="planFocusInput" type="text" placeholder="e.g., Upper Strength &amp; Core" required>
+            </div>
+
+            <div id="builderDraftList" style="margin-bottom:1rem;"></div>
+
+            <button type="submit" class="btn btn-primary" style="width:100%;">
+              <i data-lucide="save" aria-hidden="true"></i>
+              Save Custom Workout Plan
+            </button>
+          </form>
+        </aside>
+      </div>
+
+      <!-- saved workout plans -->
+      <section id="savedPlansSection" class="saved-plans-section">
+        <div class="section-header-row">
+          <div>
+            <span class="eyebrow">Active Execution</span>
+            <h2 class="section-heading" style="margin-top:0.6rem; font-size:clamp(2.2rem, 4vw, 3.5rem);">SAVED WORKOUT PLANS</h2>
+          </div>
+          <span class="badge" id="savedPlansCount">0 Plans</span>
+        </div>
+        <div id="savedPlansGrid" class="saved-plans-grid"></div>
+      </section>
+    </section>
+  </main>
+
+  <!-- exercise detail modal -->
+  <div id="exerciseModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modalExerciseTitle">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <div>
+          <span class="badge badge-accent" id="modalExerciseGroup">Muscle</span>
+          <h2 class="panel-title" id="modalExerciseTitle" style="margin-top:0.45rem;">Exercise Name</h2>
+        </div>
+        <button type="button" id="closeExerciseModal" class="modal-close" aria-label="Close modal">
+          <i data-lucide="x" aria-hidden="true"></i>
+        </button>
+      </div>
+      <div class="modal-body" id="modalExerciseBody"></div>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a href="index.html" class="brand-mark">VELOCITY<span class="brand-dot">.</span></a>
+          <div class="footer-tagline">TRAIN. TRACK. TRANSFORM.</div>
+          <p class="footer-desc">The Human Performance Platform - Bennett University Web Development Mini-Project (2026FSWD100).</p>
+        </div>
+        <div>
+          <h3 class="footer-col-title">Platform</h3>
+          <ul class="footer-links">
+            <li><a href="index.html">Homepage</a></li>
+            <li><a href="performance.html">Performance Dashboard</a></li>
+            <li><a href="training.html">Training Lab</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="footer-col-title">Systems</h3>
+          <ul class="footer-links">
+            <li><a href="nutrition.html">Nutrition Engine</a></li>
+            <li><a href="challenges.html">Performance Challenges</a></li>
+            <li><a href="profile.html">Personal Profile</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="footer-col-title">Persistence</h3>
+          <p class="footer-disclaimer">Custom workout plans and completed sets save automatically to <code>localStorage</code>.</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 VELOCITY. Performance Systems.</span>
+        <span>Built with Semantic HTML5, CSS3 &amp; Vanilla JavaScript</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/lucide.min.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/training.js"></script>
+</body>
+</html>

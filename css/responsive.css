@@ -1,0 +1,162 @@
+/* Responsive breakpoints for tablet, laptop and mobile (375px+) */
+
+@media (max-width: 1200px) {
+  .kpi-strip {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .kpi-box {
+    border-bottom: 1px solid var(--border-color);
+  }
+
+  .kpi-box:nth-child(3n) {
+    border-right: none;
+  }
+
+  .badges-rack {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (max-width: 1024px) {
+  .nav-links,
+  .nav-actions .nav-cta {
+    display: none;
+  }
+
+  .nav-toggle {
+    display: inline-flex;
+  }
+
+  .hero-content {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-telemetry-rail {
+    border-left: none;
+    border-top: 1px solid var(--border-strong);
+    padding-left: 0;
+    padding-top: 1.5rem;
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 2rem;
+  }
+
+  .intro-asymmetric,
+  .dashboard-main-grid,
+  .lab-grid,
+  .nutrition-top-grid,
+  .nutrition-lower-grid,
+  .training-layout,
+  .profile-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .builder-panel {
+    position: static;
+  }
+
+  .platform-cards,
+  .stories-grid,
+  .challenges-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .metrics-editorial-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .metric-cell:nth-child(2n) {
+    border-right: none;
+  }
+
+  .metric-cell:nth-child(-n+2) {
+    border-bottom: 1px solid var(--border-color);
+  }
+
+  .footer-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 768px) {
+  .page-hero-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .page-hero-meta {
+    align-items: flex-start;
+    text-align: left;
+  }
+
+  .intro-pillars,
+  .platform-cards,
+  .stories-grid,
+  .exercise-grid,
+  .saved-plans-grid,
+  .challenges-grid,
+  .lab-calc-grid,
+  .form-grid,
+  .toolbar-top-row {
+    grid-template-columns: 1fr;
+  }
+
+  .kpi-strip {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .kpi-box:nth-child(3n) {
+    border-right: 1px solid var(--border-color);
+  }
+
+  .kpi-box:nth-child(2n) {
+    border-right: none;
+  }
+
+  .badges-rack {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .hero-scroll-cue {
+    display: none;
+  }
+}
+
+@media (max-width: 540px) {
+  .metrics-editorial-grid,
+  .kpi-strip,
+  .pr-grid,
+  .calorie-summary-grid,
+  .macro-cards-row,
+  .reaction-stats-row,
+  .footer-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .metric-cell,
+  .kpi-box {
+    border-right: none !important;
+    border-bottom: 1px solid var(--border-color);
+  }
+
+  .profile-records-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .metric-cell:last-child,
+  .kpi-box:last-child {
+    border-bottom: none;
+  }
+
+  .hero-cta-row .btn,
+  .final-cta-actions .btn {
+    width: 100%;
+  }
+
+  .toast-stack {
+    left: 1rem;
+    right: 1rem;
+    bottom: 1rem;
+    max-width: none;
+  }
+}

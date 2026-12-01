@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nutrition Engine - VELOCITY.</title>
+  <meta name="description" content="Calculate estimated BMR and daily calories, dial in protein/carb/fat macros, log meals, and track hydration in localStorage.">
+  <link rel="icon" type="image/svg+xml" href="assets/icons/velocity-mark.svg">
+  <link rel="stylesheet" href="css/global.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/nutrition.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand-mark" aria-label="VELOCITY Home">
+        VELOCITY<span class="brand-dot">.</span>
+        <span class="brand-sub">Human Performance</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="performance.html" class="nav-link">Performance</a>
+        <a href="training.html" class="nav-link">Training</a>
+        <a href="nutrition.html" class="nav-link active">Nutrition</a>
+        <a href="challenges.html" class="nav-link">Challenges</a>
+        <a href="profile.html" class="nav-link">Profile</a>
+      </nav>
+      <div class="nav-actions">
+        <a href="performance.html" class="nav-cta">
+          <i data-lucide="activity" aria-hidden="true"></i>
+          Dashboard
+        </a>
+        <button id="mobileNavToggle" class="nav-toggle" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobileDrawer">
+          <i data-lucide="menu" aria-hidden="true"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div id="mobileDrawer" class="mobile-drawer" aria-label="Mobile Navigation">
+    <nav class="mobile-nav-list">
+      <a href="index.html" class="mobile-nav-link"><span>Home</span><span class="idx">01</span></a>
+      <a href="performance.html" class="mobile-nav-link"><span>Performance</span><span class="idx">02</span></a>
+      <a href="training.html" class="mobile-nav-link"><span>Training Lab</span><span class="idx">03</span></a>
+      <a href="nutrition.html" class="mobile-nav-link active"><span>Nutrition</span><span class="idx">04</span></a>
+      <a href="challenges.html" class="mobile-nav-link"><span>Challenges</span><span class="idx">05</span></a>
+      <a href="profile.html" class="mobile-nav-link"><span>Profile</span><span class="idx">06</span></a>
+    </nav>
+  </div>
+
+  <main id="main-content" class="page-shell">
+    <section class="page-hero-band">
+      <div class="container page-hero-grid">
+        <div>
+          <span class="eyebrow">04 / Precision Fueling</span>
+          <h1 class="page-hero-title">NUTRITION <span class="text-accent">ENGINE</span></h1>
+        </div>
+        <div class="page-hero-meta">
+          <span class="badge badge-demo">Mifflin-St Jeor Estimate</span>
+          <p class="text-muted" style="font-size:0.85rem; max-width:42ch;">
+            Estimate energy demand, balance macronutrient splits, track daily food intake, and monitor hydration progress.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="container" style="padding-block:2.25rem 4.5rem;">
+      <!-- calorie and macro calculators -->
+      <div class="nutrition-top-grid">
+        <!-- daily calorie calculator -->
+        <article class="surface-panel">
+          <div class="panel-header">
+            <div>
+              <h2 class="panel-title">A. Daily Calorie Estimator</h2>
+              <p class="text-muted" style="font-size:0.8rem;">Mifflin-St Jeor BMR equation multiplied by activity &amp; goal modifier</p>
+            </div>
+            <span class="badge">BMR / TDEE</span>
+          </div>
+
+          <form id="calorieForm" class="form-grid" novalidate>
+            <div class="form-field">
+              <label class="form-label" for="nutAge">Age (years)</label>
+              <input class="form-control" id="nutAge" type="number" min="14" max="90" required>
+            </div>
+            <div class="form-field">
+              <label class="form-label" for="nutSex">Biological Sex (for BMR constant)</label>
+              <select class="form-control" id="nutSex">
+                <option value="male">Male (+5 constant)</option>
+                <option value="female">Female (-161 constant)</option>
+              </select>
+            </div>
+            <div class="form-field">
+              <label class="form-label" for="nutHeight">Height (cm)</label>
+              <input class="form-control" id="nutHeight" type="number" min="120" max="240" required>
+            </div>
+            <div class="form-field">
+              <label class="form-label" for="nutWeight">Weight (kg)</label>
+              <input class="form-control" id="nutWeight" type="number" min="35" max="250" step="0.5" required>
+            </div>
+            <div class="form-field">
+              <label class="form-label" for="nutActivity">Activity Level</label>
+              <select class="form-control" id="nutActivity">
+                <option value="1.2">Sedentary (1.2×)</option>
+                <option value="1.375">Light Training 1–3d/wk (1.375×)</option>
+                <option value="1.55">Moderate Training 3–5d/wk (1.55×)</option>
+                <option value="1.725">High Volume 6–7d/wk (1.725×)</option>
+                <option value="1.9">Double Sessions / Heavy Field (1.9×)</option>
+              </select>
+            </div>
+            <div class="form-field">
+              <label class="form-label" for="nutGoal">Fitness Goal</label>
+              <select class="form-control" id="nutGoal">
+                <option value="fat_loss">Fat Loss (-400 kcal est.)</option>
+                <option value="maintenance">Maintenance (TDEE)</option>
+                <option value="muscle_gain">Muscle Gain (+300 kcal est.)</option>
+              </select>
+            </div>
+            <div class="form-field full">
+              <button type="submit" class="btn btn-primary" style="width:100%;">Update Calorie &amp; Macro Targets</button>
+            </div>
+          </form>
+
+          <div class="calorie-summary-grid" style="margin-top:1.35rem;">
+            <div class="calorie-tile">
+              <span class="form-label">Estimated BMR</span>
+              <div class="calorie-tile-val" id="bmrOutput">0 kcal</div>
+              <span class="text-muted" style="font-size:0.76rem;">Resting basal burn</span>
+            </div>
+            <div class="calorie-tile highlight">
+              <span class="form-label">Daily Target Estimate</span>
+              <div class="calorie-tile-val text-accent" id="targetCaloriesOutput">0 kcal</div>
+              <span class="text-muted" style="font-size:0.76rem;" id="tdeeSubLabel">Maintenance TDEE: 0 kcal</span>
+            </div>
+          </div>
+
+          <div class="estimate-note">
+            <strong>Educational Estimate Notice:</strong> BMR uses the documented Mifflin-St Jeor equation:
+            <code>10×kg + 6.25×cm − 5×age + (+5 male / −161 female)</code>. These numbers are general planning estimates and are <strong>not medical or clinical dietary prescriptions</strong>.
+          </div>
+        </article>
+
+        <!-- macronutrient split -->
+        <article class="surface-panel">
+          <div class="panel-header">
+            <div>
+              <h2 class="panel-title">B. Macronutrient Split</h2>
+              <p class="text-muted" style="font-size:0.8rem;">Adjust target ratios (sum auto-balances to 100%)</p>
+            </div>
+            <span class="badge badge-accent" id="macroTotalLabel">100%</span>
+          </div>
+
+          <div style="display:flex; flex-wrap:wrap; gap:0.5rem; margin-bottom:1.25rem;">
+            <button type="button" class="filter-pill" data-macro-preset="30,45,25">Balanced 30/45/25</button>
+            <button type="button" class="filter-pill" data-macro-preset="35,40,25">High Protein 35/40/25</button>
+            <button type="button" class="filter-pill" data-macro-preset="25,55,20">Endurance 25/55/20</button>
+          </div>
+
+          <div class="macro-sliders">
+            <div class="macro-slider-row">
+              <div class="macro-slider-head">
+                <span class="form-label">Protein (4 kcal/g)</span>
+                <strong id="pctProteinVal">30%</strong>
+              </div>
+              <input type="range" id="rangeProtein" class="macro-range" min="15" max="50" value="30">
+            </div>
+
+            <div class="macro-slider-row">
+              <div class="macro-slider-head">
+                <span class="form-label">Carbohydrates (4 kcal/g)</span>
+                <strong id="pctCarbsVal">45%</strong>
+              </div>
+              <input type="range" id="rangeCarbs" class="macro-range" min="20" max="65" value="45">
+            </div>
+
+            <div class="macro-slider-row">
+              <div class="macro-slider-head">
+                <span class="form-label">Fats (9 kcal/g)</span>
+                <strong id="pctFatsVal">25%</strong>
+              </div>
+              <input type="range" id="rangeFats" class="macro-range" min="15" max="45" value="25">
+            </div>
+          </div>
+
+          <div class="macro-cards-row">
+            <div class="macro-card">
+              <span class="form-label">Protein</span>
+              <strong id="macroProteinGrams">0g</strong>
+              <span class="text-muted" style="font-size:0.75rem;" id="macroProteinKcal">0 kcal</span>
+            </div>
+            <div class="macro-card">
+              <span class="form-label">Carbs</span>
+              <strong id="macroCarbsGrams">0g</strong>
+              <span class="text-muted" style="font-size:0.75rem;" id="macroCarbsKcal">0 kcal</span>
+            </div>
+            <div class="macro-card">
+              <span class="form-label">Fats</span>
+              <strong id="macroFatsGrams">0g</strong>
+              <span class="text-muted" style="font-size:0.75rem;" id="macroFatsKcal">0 kcal</span>
+            </div>
+          </div>
+
+          <!-- daily goal progress -->
+          <div style="margin-top:1.5rem; padding-top:1.25rem; border-top:1px solid var(--border-color);">
+            <div style="display:flex; justify-content:space-between; font-size:0.85rem; margin-bottom:0.45rem;">
+              <span class="form-label">Intake vs Daily Target</span>
+              <strong id="calorieIntakeRatio">0 / 0 kcal</strong>
+            </div>
+            <div class="progress-track">
+              <div class="progress-fill" id="calorieIntakeBar"></div>
+            </div>
+            <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:0.75rem; margin-top:1rem;">
+              <div>
+                <div style="display:flex; justify-content:space-between; font-size:0.75rem;">
+                  <span>Protein</span><span id="pIntakeStat">0/0g</span>
+                </div>
+                <div class="progress-track" style="margin-top:4px;"><div class="progress-fill" id="pIntakeBar"></div></div>
+              </div>
+              <div>
+                <div style="display:flex; justify-content:space-between; font-size:0.75rem;">
+                  <span>Carbs</span><span id="cIntakeStat">0/0g</span>
+                </div>
+                <div class="progress-track" style="margin-top:4px;"><div class="progress-fill" id="cIntakeBar"></div></div>
+              </div>
+              <div>
+                <div style="display:flex; justify-content:space-between; font-size:0.75rem;">
+                  <span>Fats</span><span id="fIntakeStat">0/0g</span>
+                </div>
+                <div class="progress-track" style="margin-top:4px;"><div class="progress-fill" id="fIntakeBar"></div></div>
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <!-- food and hydration trackers -->
+      <div class="nutrition-lower-grid">
+        <!-- food tracker -->
+        <article class="surface-panel">
+          <div class="panel-header">
+            <div>
+              <h2 class="panel-title">C. Daily Food Tracker</h2>
+              <p class="text-muted" style="font-size:0.8rem;">Log meals to compare against your calorie &amp; macro goals</p>
+            </div>
+            <button type="button" id="clearFoodBtn" class="btn btn-danger btn-sm">Clear Day</button>
+          </div>
+
+          <form id="foodForm" class="form-grid" style="margin-bottom:1.5rem;" novalidate>
+            <div class="form-field full">
+              <label class="form-label" for="foodName">Food Item / Meal Name</label>
+              <input class="form-control" id="foodName" type="text" placeholder="e.g., Paneer Bhurji &amp; 2 Multigrain Rotis" required>
+            </div>
+            <div class="form-field">
+              <label class="form-label" for="foodCalories">Calories (kcal)</label>
+              <input class="form-control" id="foodCalories" type="number" min="1" max="5000" placeholder="450" required>
+            </div>
+            <div class="form-field">
+              <label class="form-label" for="foodProtein">Protein (g)</label>
+              <input class="form-control" id="foodProtein" type="number" min="0" max="500" placeholder="32" required>
+            </div>
+            <div class="form-field">
+              <label class="form-label" for="foodCarbs">Carbohydrates (g)</label>
+              <input class="form-control" id="foodCarbs" type="number" min="0" max="500" placeholder="48" required>
+            </div>
+            <div class="form-field">
+              <label class="form-label" for="foodFats">Fats (g)</label>
+              <input class="form-control" id="foodFats" type="number" min="0" max="300" placeholder="14" required>
+            </div>
+            <div class="form-field full">
+              <button type="submit" class="btn btn-primary">
+                <i data-lucide="plus" aria-hidden="true"></i>
+                Add Food Entry
+              </button>
+            </div>
+          </form>
+
+          <div id="foodListContainer"></div>
+        </article>
+
+        <!-- hydration tracker -->
+        <article class="surface-panel">
+          <div class="panel-header">
+            <div>
+              <h2 class="panel-title">D. Hydration Tracker</h2>
+              <p class="text-muted" style="font-size:0.8rem;">Daily fluid target &amp; intake log</p>
+            </div>
+            <i data-lucide="droplets" style="color:var(--accent-primary);" aria-hidden="true"></i>
+          </div>
+
+          <div class="form-field">
+            <label class="form-label" for="waterGoalInput">Daily Water Goal (ml)</label>
+            <div style="display:flex; gap:0.5rem;">
+              <input class="form-control" id="waterGoalInput" type="number" min="500" max="8000" step="250" value="3000">
+              <button type="button" id="saveWaterGoalBtn" class="btn btn-ghost btn-sm">Set</button>
+            </div>
+          </div>
+
+          <div class="hydration-meter">
+            <div class="hydration-tank" aria-hidden="true">
+              <div class="hydration-fill" id="waterTankFill"></div>
+            </div>
+            <div>
+              <div class="form-label">Logged Today</div>
+              <div class="calorie-tile-val" id="waterCurrentDisplay">0 ml</div>
+              <div class="text-muted" style="font-size:0.82rem;" id="waterPctDisplay">0% of daily goal</div>
+            </div>
+          </div>
+
+          <div class="progress-track">
+            <div class="progress-fill" id="waterProgressBar"></div>
+          </div>
+
+          <div class="hydration-actions">
+            <button type="button" class="btn btn-primary btn-sm" data-add-water="250">+250 ml Glass</button>
+            <button type="button" class="btn btn-secondary btn-sm" data-add-water="500">+500 ml Bottle</button>
+            <button type="button" class="btn btn-secondary btn-sm" data-add-water="750">+750 ml Flask</button>
+            <button type="button" id="resetWaterBtn" class="btn btn-danger btn-sm">Reset</button>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a href="index.html" class="brand-mark">VELOCITY<span class="brand-dot">.</span></a>
+          <div class="footer-tagline">TRAIN. TRACK. TRANSFORM.</div>
+          <p class="footer-desc">The Human Performance Platform - Bennett University Web Development Mini-Project (2026FSWD100).</p>
+        </div>
+        <div>
+          <h3 class="footer-col-title">Platform</h3>
+          <ul class="footer-links">
+            <li><a href="index.html">Homepage</a></li>
+            <li><a href="performance.html">Performance Dashboard</a></li>
+            <li><a href="training.html">Training Lab</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="footer-col-title">Systems</h3>
+          <ul class="footer-links">
+            <li><a href="nutrition.html">Nutrition Engine</a></li>
+            <li><a href="challenges.html">Performance Challenges</a></li>
+            <li><a href="profile.html">Personal Profile</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="footer-col-title">Disclaimer</h3>
+          <p class="footer-disclaimer">Calorie and macro projections are educational estimates persisted locally in <code>localStorage</code>.</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 VELOCITY. Performance Systems.</span>
+        <span>Built with Semantic HTML5, CSS3 &amp; Vanilla JavaScript</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/lucide.min.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/nutrition.js"></script>
+</body>
+</html>
